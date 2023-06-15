@@ -3,40 +3,40 @@ RTR-L
 Router> enable
 Router# configure terminal
 Router(config)#hostname RTR-L
-RTR-L(config)#interface e0/1
+RTR-L(config)#interface e0/1 (Внешний)
 RTR-L(config-if)#ip address 4.4.4.100 255.255.255.0
 RTR-L(config-if)#no shutdown
 RTR-L(config-if)#ip nat outside
 RTR-L(config-if)#exit
-RTR-L(config)#interface e0/0
+RTR-L(config)#interface e0/0 (Внутренний)
 RTR-L(config-if)#ip address 192.168.100.254 255.255.255.0
 RTR-L(config-if)#no shutdown
 RTR-L(config-if)#ip nat inside
 RTR-L(config-if)#exit
-RTR-L(config)#interface tunnel 1
-RTR-L(config-if)#ip address 10.10.10.1 255.255.255.252
-RTR-L(config-if)#tunnel destination 5.5.5.100
+RTR-L(config)#interface Tunnel1
+RTR-L(config-if)#ip address 10.10.10.1 255.255.255.252 (*.*.*.1 формат ip адреса маска остаётся прежней)
+RTR-L(config-if)#tunnel destination 5.5.5.100 (RTR-R)
 RTR-L(config-if)#tunnel source e0/1
 RTR-L(config-if)#exit
-RTR-L(config)#ip route 0.0.0.0 0.0.0.0 4.4.4.1
+RTR-L(config)#ip route 0.0.0.0 0.0.0.0 4.4.4.1 (статический маршрут по умолчанию)
 RTR-L(config)#router ospf 1
-RTR-L(config-router)#router-id 4.4.4.100
-RTR-L(config-router)#network 192.168.100.0 0.0.0.255 area 1
-RTR-L(config-router)#netowrk 10.10.10.0 0.0.0.3 area 0
+RTR-L(config-router)#router-id 4.4.4.100 
+RTR-L(config-router)#network 192.168.100.0 0.0.0.255 area 1 (подсеть Left)
+RTR-L(config-router)#netowrk 10.10.10.0 0.0.0.3 area 0 (подсеть туннеля)
 RTR-L(config-router)#passive-interface e0/0
 RTR-L(config-router)#exit
-RTR-L(config)#ntp server 192.168.100.200
+RTR-L(config)#ntp server 192.168.100.200 (SRV)
 RTR-L(config)#crypto isakmp policy 1
 RTR-L(config-isakmp)#encryption aes 128
 RTR-L(config-isakmp)#authentication pre-share
 RTR-L(config-isakmp)#hash sha256
 RTR-L(config-isakmp)#group 5
 RTR-L(config-isakmp)#exit
-RTR-L(config)#crypto isakmp key 12345 address 5.5.5.100
+RTR-L(config)#crypto isakmp key 12345 address 5.5.5.100 (12345 можно заменить на любой 5.5.5.100 - RTR-R)
 RTR-L(config)#crypto ipsec transform-set TS esp-aes esp-sha256-hmac
 RTR-L(config-trans)#mode tunnel
 RTR-L(config-trans)#exit
-RTR-L(config)#crypto ipsec profile VPN
+RTR-L(config)#crypto ipsec profile VTI
 RTR-L(config-profile)#set transform-set TS
 RTR-L(config-profile)#exit
 RTR-L(config)#interface tunnel 1
