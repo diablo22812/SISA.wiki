@@ -1,7 +1,7 @@
 **Схема**
 
-![image](https://github.com/diablo22812/SISA/assets/136716866/707afcbb-464b-4bde-99e6-f06994822cc5)
-<html xmlns:o="urn:schemas-microsoft-com:office:office"
+![image](https://github.com/diablo22812/SISA/assets/136716866/13bf9fea-09e6-402b-89d3-49c99f672dbc)
+
 
 ![image](https://github.com/diablo22812/SISA/assets/136716866/1c04a387-8041-4ba1-9f57-27e6718304e2)
 
