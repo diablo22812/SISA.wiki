@@ -39,15 +39,16 @@ RTR-L(config-trans)#exit
 RTR-L(config)#crypto ipsec profile VTI
 RTR-L(config-profile)#set transform-set TS
 RTR-L(config-profile)#exit
-RTR-L(config)#interface tunnel 1
-RTR-L(config-if)#tunnel protection ipsec profile VPN
+RTR-L(config)#interface Tunnel1
+RTR-L(config-if)#tunnel protection ipsec profile VTI
 RTR-L(config-if)#exit
 RTR-L(config)#access-list 1 permit 192.168.100.0 0.0.0.255
 RTR-L(config)#ip nat inside source list 1 interface e0/1 overload
-RTR-L(config)#ip nat inside source static tcp 192.168.100.100 22 4.4.4.100 2222 extendable
-RTR-L(config)#ip nat inside source static tcp 192.168.100.200 53 4.4.4.100 53 extendable
-RTR-L(config)#ip nat inside source static udp 192.168.100.200 53 4.4.4.100 53 extendable
+RTR-L(config)#ip nat inside source static tcp 192.168.100.100 22 4.4.4.100 2222 extendable (WEB-L 2222 может измениться)
+RTR-L(config)#ip nat inside source static tcp 192.168.100.200 53 4.4.4.100 53 extendable (SRV)
+RTR-L(config)#ip nat inside source static udp 192.168.100.200 53 4.4.4.100 53 extendable (SRV)
 RTR-L(config)#no ip http server
+RTR-L(config)#no ip http secure-server
 RTR-L(config)#ip nat inside source static tcp 192.168.100.100 5000 4.4.4.100 80 extendable
 RTR-L(config)#ip nat inside source static tcp 192.168.100.100 5000 4.4.4.100 443 extendable
 RTR-L(config)#ip access-list extended SERVICES
@@ -55,7 +56,7 @@ RTR-L(config-ext-nacl)#permit gre any any
 RTR-L(config-ext-nacl)#permit esp any any
 RTR-L(config-ext-nacl)#permit icmp any any
 RTR-L(config-ext-nacl)#permit ospf any any
-RTR-L(config-ext-nacl)#permit tcp any host 4.4.4.100 eq 53 www 443 2222
+RTR-L(config-ext-nacl)#permit tcp any host 4.4.4.100 eq 53 www 443 2222 (2222 может измениться)
 RTR-L(config-ext-nacl)#permit udp any host 4.4.4.100 eq 53
 RTR-L(config-ext-nacl)#permit tcp any eq 53 host 4.4.4.100
 RTR-L(config-ext-nacl)#permit udp any eq 53 123 host 4.4.4.100
