@@ -1,3 +1,4 @@
+	
 RTR-L
 Router> enable
 Router# configure terminal
