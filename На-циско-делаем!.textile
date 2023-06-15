@@ -82,7 +82,7 @@ RTR-R(config-if)#ip address 172.16.100.254 255.255.255.0
 RTR-R(config-if)#no shutdown
 RTR-R(config-if)#ip nat inside
 RTR-R(config-if)#exit
-RTR-R(config)#interface tunnel 1
+RTR-R(config)#interface Tunnel1
 RTR-R(config-if)#ip address 10.10.10.2 255.255.255.252
 RTR-R(config-if)#tunnel destination 4.4.4.100
 RTR-R(config-if)#tunnel source e0/1
@@ -105,11 +105,11 @@ RTR-R(config)#crypto isakmp key 12345 address 4.4.4.100
 RTR-R(config)#crypto ipsec transform-set TS esp-aes esp-sha256-hmac
 RTR-R(config-trans)#mode tunnel
 RTR-R(config-trans)#exit
-RTR-R(config)#crypto ipsec profile VPN
+RTR-R(config)#crypto ipsec profile VTI
 RTR-R(config-profile)#set transform-set TS
 RTR-R(config-profile)#exit
-RTR-R(config)#interface tunnel 1
-RTR-R(config-if)#tunnel protection ipsec profile VPN
+RTR-R(config)#interface Tunnel1
+RTR-R(config-if)#tunnel protection ipsec profile VTI
 RTR-R(config-if)#exit
 RTR-R(config)#access-list 1 permit 172.16.100.0 0.0.0.255
 RTR-R(config)#ip nat inside source list 1 interface e0/1 overload
